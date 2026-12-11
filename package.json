@@ -4,10 +4,10 @@
   "private": true,
   "description": "Express.js + TypeScript + Prisma (MySQL) + JWT + Zod backend for Rudi Tour Guide Borneo",
   "scripts": {
-    "dev": "tsx watch src/app.ts",
+    "dev": "tsx watch src/server.ts",
     "build": "prisma generate && tsc",
     "postinstall": "prisma generate",
-    "start": "node dist/app.js",
+    "start": "node dist/server.js",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
     "prisma:seed": "tsx prisma/seed.ts",

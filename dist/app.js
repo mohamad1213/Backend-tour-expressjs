@@ -1,4 +1,3 @@
-
 import 'dotenv/config';
 import cors from 'cors';
 import express from 'express';
@@ -25,12 +24,9 @@ app.use(
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// Layani file upload media
 app.use(
   '/media',
-  express.static(env.mediaRoot, {
-    maxAge: '30d',
-  })
+  express.static(env.mediaRoot, { maxAge: '30d' })
 );
 
 app.get('/health', (_req, res) => {
@@ -40,10 +36,3 @@ app.get('/health', (_req, res) => {
 app.use('/api', routes);
 app.use(notFoundHandler);
 app.use(errorHandler);
-
-// Jalankan server langsung saat entry file dieksekusi
-const PORT = process.env.PORT || env.port || 3000;
-
-app.listen(Number(PORT), '0.0.0.0', () => {
-  console.log(`Express backend running on port ${PORT}`);
-});
