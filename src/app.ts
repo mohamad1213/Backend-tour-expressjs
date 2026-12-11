@@ -40,9 +40,3 @@ app.use('/api', apiRoutes)
 
 app.use(notFoundHandler)
 app.use(errorHandler)
-
-if (require.main === module) {
-  app.listen(env.port, () => {
-    console.log(`Express TS backend running at http://127.0.0.1:${env.port}`)
-  })
-}
