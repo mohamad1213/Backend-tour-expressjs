@@ -1,8 +1,0 @@
-Django>=5.2,<7.0
-djangorestframework>=3.16
-django-cors-headers>=4.7
-Pillow>=11.0
-whitenoise>=6.9
-gunicorn>=23.0
-# Opsional jika memakai PostgreSQL di produksi:
-# psycopg[binary]>=3.2
