@@ -1,49 +1,38 @@
-
-import 'dotenv/config';
-import cors from 'cors';
-import express from 'express';
-import helmet from 'helmet';
-import { env } from './config/env';
-import { notFoundHandler, errorHandler } from './middlewares/error.middleware';
-import routes from './routes';
-
-export const app = express();
-
-app.use(
-  helmet({
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.app = void 0;
+require("dotenv/config");
+const cors_1 = __importDefault(require("cors"));
+const express_1 = __importDefault(require("express"));
+const helmet_1 = __importDefault(require("helmet"));
+const env_1 = require("./config/env");
+const error_middleware_1 = require("./middlewares/error.middleware");
+const routes_1 = __importDefault(require("./routes"));
+exports.app = (0, express_1.default)();
+exports.app.use((0, helmet_1.default)({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
-  })
-);
-
-app.use(
-  cors({
-    origin: env.corsOrigins,
+}));
+exports.app.use((0, cors_1.default)({
+    origin: env_1.env.corsOrigins,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  })
-);
-
-app.use(express.json({ limit: '2mb' }));
-app.use(express.urlencoded({ extended: true }));
-
-// Layani file upload media
-app.use(
-  '/media',
-  express.static(env.mediaRoot, {
+}));
+exports.app.use(express_1.default.json({ limit: '2mb' }));
+exports.app.use(express_1.default.urlencoded({ extended: true }));
+// Layani file upload media (WebP)
+exports.app.use('/media', express_1.default.static(env_1.env.mediaRoot, {
     maxAge: '30d',
-  })
-);
-
-app.get('/health', (_req, res) => {
-  res.json({ ok: true });
+}));
+exports.app.get('/health', (_req, res) => {
+    res.json({ ok: true });
 });
-
-app.use('/api', routes);
-app.use(notFoundHandler);
-app.use(errorHandler);
-
-// Jalankan server langsung saat entry file dieksekusi
-const PORT = process.env.PORT || env.port || 3000;
-
-app.listen(Number(PORT), '0.0.0.0', () => {
-  console.log(`Express backend running on port ${PORT}`);
-});
+exports.app.use('/api', routes_1.default);
+exports.app.use(error_middleware_1.notFoundHandler);
+exports.app.use(error_middleware_1.errorHandler);
+if (require.main === module) {
+    exports.app.listen(env_1.env.port, () => {
+        console.log(`Express TS backend running at http://127.0.0.1:${env_1.env.port}`);
+    });
+}
