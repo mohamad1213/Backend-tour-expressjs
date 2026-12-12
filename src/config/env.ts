@@ -9,7 +9,10 @@ export const env = {
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean),
-  mediaRoot: path.resolve(process.cwd(), 'media'),
+  // Lokasi penyimpanan foto upload. Isi MEDIA_ROOT (path absolut) agar foto tidak ikut terhapus saat deploy.
+  mediaRoot: process.env.MEDIA_ROOT
+    ? path.resolve(process.env.MEDIA_ROOT)
+    : path.resolve(process.cwd(), 'media'),
   smtpHost: process.env.SMTP_HOST || '',
   smtpPort: Number(process.env.SMTP_PORT || 587),
   smtpUser: process.env.SMTP_USER || '',
