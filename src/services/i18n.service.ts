@@ -4,16 +4,16 @@ import { toMediaUrl } from './image.service'
 export type Lang = 'id' | 'en'
 
 export const CATEGORY_LABELS_ID: Record<string, string> = {
-  trekking: 'Trekking & Petualangan',
+  trekking: 'Trekking',
   culture: 'Budaya & Sejarah',
   culinary: 'Kuliner',
-  nature: 'Alam & Pantai',
+  nature: 'Alam & Satwa',
   city: 'City Tour',
   other: 'Lainnya',
 }
 
 export const CATEGORY_LABELS_EN: Record<string, string> = {
-  trekking: 'Trekking & Adventure',
+  trekking: 'Trekking',
   culture: 'Culture & Heritage',
   culinary: 'Culinary',
   nature: 'Nature & Wildlife',

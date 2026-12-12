@@ -17,15 +17,15 @@ exports.serializeFaqPublic = serializeFaqPublic;
 exports.serializePostPublic = serializePostPublic;
 const image_service_1 = require("./image.service");
 exports.CATEGORY_LABELS_ID = {
-    trekking: 'Trekking & Petualangan',
+    trekking: 'Trekking',
     culture: 'Budaya & Sejarah',
     culinary: 'Kuliner',
-    nature: 'Alam & Pantai',
+    nature: 'Alam & Satwa',
     city: 'City Tour',
     other: 'Lainnya',
 };
 exports.CATEGORY_LABELS_EN = {
-    trekking: 'Trekking & Adventure',
+    trekking: 'Trekking',
     culture: 'Culture & Heritage',
     culinary: 'Culinary',
     nature: 'Nature & Wildlife',
